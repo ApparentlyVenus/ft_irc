@@ -6,7 +6,7 @@
 /*   By: odana <odana@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/19 20:41:52 by odana             #+#    #+#             */
-/*   Updated: 2025/10/19 21:08:22 by odana            ###   ########.fr       */
+/*   Updated: 2025/11/01 16:01:53 by odana            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,18 @@ class Client
     std::string _hostname;
     
     ClientState _state;
-    bool        _paswordVerified;
-    bool        _isOperator;
+    bool        _passwordVerified;
+    bool        _operator;
+
+    std::set<std::string> _channels;
+    Client(const Client& other);
+    Client& operator=(const Client& other);
     
     public:
+
+    Client(int fd);
+    Client(int fd, const std::string& hostname);
+    ~Client();
     
     int         getFd() const;
     ClientState getState() const;
@@ -49,6 +57,10 @@ class Client
     
     bool    isPasswordVerified() const;
     bool    isOperator() const;
+    bool    isRegistered() const;
+    bool    hasNickname() const;    
+    bool    hasUsername() const;    
+    bool    canRegister() const;    
     
     void    setUsername(const std::string& username);
     void    setNickname(const std::string& nickname);
@@ -56,16 +68,15 @@ class Client
     void    setHostname(const std::string& hostname);
     void    setState(ClientState state);
     void    setPasswordVerified(bool verified);
-    void    setOperator(bool isOp);
+    void    setOperator(bool op);
     
     void    joinChannel(const std::string& channelName);
     void    leaveChannel(const std::string& channelName);
-    bool    isInChannel(const std::string& channelName);
+    bool    isInChannel(const std::string& channelName) const;
     const std::set<std::string>& getChannels() const;
     
     std::string getPrefix() const;
     
-    // ... getters and setters?
 };
 
 #endif 

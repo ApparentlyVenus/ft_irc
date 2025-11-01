@@ -6,7 +6,7 @@
 /*   By: odana <odana@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/12 02:40:25 by odana             #+#    #+#             */
-/*   Updated: 2025/10/12 06:05:11 by odana            ###   ########.fr       */
+/*   Updated: 2025/11/01 15:25:28 by odana            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,6 @@ struct IRCMessage
     std::string command;
     std::vector<std::string> params;
     std::string trailing;
-    
-    IRCMessage();
 };
 
 class MessageProcessor
